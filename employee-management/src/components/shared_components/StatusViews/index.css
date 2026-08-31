@@ -1,0 +1,82 @@
+.status-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+  margin: 2.5rem auto;
+  max-width: 480px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.loading-container {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.spinner-icon {
+  color: #6366f1; /* primary indigo */
+  margin-bottom: 1.25rem;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-icon {
+  color: #ef4444; /* red error */
+  margin-bottom: 1.25rem;
+}
+
+.empty-icon {
+  color: #94a3b8; /* gray secondary */
+  margin-bottom: 1.5rem;
+}
+
+.status-container h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 0.75rem 0;
+}
+
+.status-text {
+  font-size: 0.95rem;
+  color: #64748b;
+  max-width: 340px;
+  margin: 0 auto 1.5rem auto;
+  line-height: 1.6;
+}
+
+.btn-retry {
+  padding: 0.6rem 1.75rem;
+}

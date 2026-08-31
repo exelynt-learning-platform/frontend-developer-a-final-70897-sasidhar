@@ -1,0 +1,226 @@
+.table-responsive-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: #ffffff;
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.employee-table th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid #f1f5f9;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.employee-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.employee-row {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.employee-row:hover {
+  background-color: #f8fafc;
+}
+
+/* ID Badge styling */
+.badge-id {
+  font-family: monospace;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  background-color: #f1f5f9;
+  color: #64748b;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* Name cell styling with Avatar */
+.employee-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.employee-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #e2e8f0;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.emp-full-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.emp-sub-location {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.1rem;
+}
+
+/* Flex cells */
+.td-flex {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.td-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Action button styles */
+.actions-td {
+  width: 120px;
+}
+
+.actions-btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.btn-edit {
+  color: #4f46e5;
+  border-color: #e0e7ff;
+  background-color: #f5f3ff;
+}
+
+.btn-edit:hover {
+  background-color: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+}
+
+.btn-delete {
+  color: #ef4444;
+  border-color: #fee2e2;
+  background-color: #fef2f2;
+}
+
+.btn-delete:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+/* Mobile Responsive Stacking Layout */
+@media screen and (max-width: 768px) {
+  .table-responsive-container {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .employee-table,
+  .employee-table thead,
+  .employee-table tbody,
+  .employee-table tr,
+  .employee-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .employee-table thead {
+    display: none; /* Hide header rows on mobile */
+  }
+
+  .employee-row {
+    background: #ffffff;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.01);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 0.75rem;
+  }
+
+  .employee-table td {
+    text-align: right;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .employee-table td:last-child {
+    border-bottom: none;
+  }
+
+  /* Add data label before value */
+  .employee-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #475569;
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  /* Specific styling overrides for cell values on mobile */
+  .employee-table td[data-label="Name"] {
+    justify-content: flex-start;
+    text-align: left;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .employee-table td[data-label="Name"]::before {
+    display: none; /* Hide label for name row on mobile, use profile card format */
+  }
+
+  .employee-name-cell {
+    width: 100%;
+  }
+
+  .actions-td {
+    width: 100%;
+  }
+
+  .actions-btn-group {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
